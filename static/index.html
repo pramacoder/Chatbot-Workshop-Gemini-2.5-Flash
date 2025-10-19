@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bengkel AI Chatbot</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .chat-container {
+            height: calc(100vh - 120px);
+        }
+        .typing-indicator {
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <div class="container mx-auto max-w-4xl p-4">
+        <!-- Header -->
+        <div class="bg-white rounded-lg shadow-md p-6 mb-4">
+            <div class="flex items-center space-x-3">
+                <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold text-gray-800">Bengkel AI Assistant</h1>
+                    <p class="text-gray-600">Tanya tentang stok, harga, dan booking servis</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Container -->
+        <div class="bg-white rounded-lg shadow-md">
+            <div id="chat" class="chat-container overflow-y-auto p-6 space-y-4">
+                <!-- Welcome Message -->
+                <div class="text-left">
+                    <div class="inline-block bg-blue-100 text-blue-800 px-4 py-3 rounded-xl max-w-xs">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-2 h-2 bg-blue-600 rounded-full"></div>
+                            <span class="font-medium">AI Assistant</span>
+                        </div>
+                        <p class="mt-2">Halo! Saya AI Assistant Bengkel. Saya bisa membantu Anda:</p>
+                        <ul class="mt-2 text-sm space-y-1">
+                            <li>• Cek stok dan harga sparepart</li>
+                            <li>• Cari produk berdasarkan nama/SKU</li>
+                            <li>• Buat booking servis</li>
+                            <li>• Rekomendasi produk alternatif</li>
+                        </ul>
+                        <p class="mt-2 text-sm">Apa yang bisa saya bantu hari ini?</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Form -->
+            <div class="border-t p-4">
+                <form id="form" class="flex space-x-2">
+                    <input 
+                        id="input" 
+                        type="text" 
+                        placeholder="Tulis pesan Anda..." 
+                        class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                        autocomplete="off"
+                    >
+                    <button 
+                        type="submit" 
+                        class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors"
+                    >
+                        Kirim
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="mt-4 grid grid-cols-2 md:grid-cols-4 gap-2">
+            <button onclick="sendQuickMessage('Cek stok oli mesin')" class="p-3 bg-white rounded-lg shadow text-sm hover:bg-gray-50 transition-colors">
+                🔍 Cek Stok Oli
+            </button>
+            <button onclick="sendQuickMessage('Harga kampas rem Honda Jazz')" class="p-3 bg-white rounded-lg shadow text-sm hover:bg-gray-50 transition-colors">
+                💰 Harga Kampas Rem
+            </button>
+            <button onclick="sendQuickMessage('Booking servis ganti oli')" class="p-3 bg-white rounded-lg shadow text-sm hover:bg-gray-50 transition-colors">
+                📅 Booking Servis
+            </button>
+            <button onclick="sendQuickMessage('Cari produk kategori rem')" class="p-3 bg-white rounded-lg shadow text-sm hover:bg-gray-50 transition-colors">
+                🔧 Kategori Rem
+            </button>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
