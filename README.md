@@ -68,7 +68,7 @@ copy env.example .env
 
 # Edit .env dan isi dengan API key Anda
 GEMINI_API_KEY=your_gemini_api_key_here
-MODEL=gemini-1.5-flash
+MODEL=gemini-2.5-flash
 SYSTEM_TONE=semi-formal-ramah
 DB_PATH=./bengkel.db
 ```
@@ -94,35 +94,6 @@ uvicorn app:app --host 0.0.0.0 --port 8000
 
 Buka browser dan kunjungi: `http://localhost:8000`
 
-## 🗄️ Database Schema
-
-### Tabel Products
-
-```sql
-CREATE TABLE products (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  sku TEXT UNIQUE NOT NULL,
-  name TEXT NOT NULL,
-  category TEXT NOT NULL,
-  price INTEGER NOT NULL,
-  stock INTEGER NOT NULL
-);
-```
-
-### Tabel Bookings
-
-```sql
-CREATE TABLE bookings (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  customer_name TEXT NOT NULL,
-  phone TEXT NOT NULL,
-  vehicle TEXT NOT NULL,
-  service_type TEXT NOT NULL,
-  preferred_date TEXT NOT NULL,
-  note TEXT,
-  created_at TEXT NOT NULL
-);
-```
 
 ## 🤖 Function Calling
 
@@ -172,7 +143,7 @@ Bot: [FUNCTION:search_inventory(category=rem)]
 ### Environment Variables
 
 - `GEMINI_API_KEY`: API key dari Google AI Studio
-- `MODEL`: Model Gemini yang digunakan (default: gemini-1.5-flash)
+- `MODEL`: Model Gemini yang digunakan (default: gemini-2.5-flash)
 - `SYSTEM_TONE`: Gaya bahasa bot (default: semi-formal-ramah)
 - `DB_PATH`: Path ke database SQLite (default: ./bengkel.db)
 
