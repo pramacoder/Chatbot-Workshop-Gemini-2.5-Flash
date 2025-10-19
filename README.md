@@ -11,88 +11,17 @@ Chatbot AI berbasis Python + Gemini AI dengan kemampuan function calling untuk l
 - **Interface Modern**: UI chat yang responsif dan user-friendly
 - **Session Memory**: Bot mengingat konteks percakapan
 
-## 🏗️ Arsitektur
-
-```
-├─ app.py                 # FastAPI server + routing /chat + function-calling
-├─ tools.py               # Implementasi fungsi (query SQLite)
-├─ db.py                  # Koneksi & helper DB
-├─ seed_db.py             # Seed sample data products
-├─ schema.sql             # Skema tabel
-├─ env.example            # Template ENV (API key & config)
-├─ requirements.txt
-├─ static/
-│   ├─ index.html         # UI Chat sederhana
-│   └─ app.js             # Logic frontend (fetch ke /chat)
-└─ README.md
-```
-
 ## 📋 Prerequisites
 
 - Python 3.8 atau lebih baru
 - Google AI Studio API Key
 - Git (opsional)
 
-## 🛠️ Instalasi & Setup
 
-### 1. Clone Repository
-
-```bash
-git clone <repository-url>
-cd chatbotbengkelsederhana
-```
-
-### 2. Buat Virtual Environment
-
-```bash
-# Windows
-python -m venv env
-env\Scripts\activate
-
-# Linux/MacOS
-python -m venv env
-source env/bin/activate
-```
-
-### 3. Install Dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### 4. Konfigurasi Environment
-
-```bash
-# Copy file environment template
-copy env.example .env
-
-# Edit .env dan isi dengan API key Anda
 GEMINI_API_KEY=your_gemini_api_key_here
 MODEL=gemini-2.5-flash
 SYSTEM_TONE=semi-formal-ramah
 DB_PATH=./bengkel.db
-```
-
-### 5. Setup Database
-
-```bash
-# Jalankan script untuk membuat database dan mengisi data contoh
-python seed_db.py
-```
-
-### 6. Jalankan Aplikasi
-
-```bash
-# Development mode
-uvicorn app:app --reload
-
-# Production mode
-uvicorn app:app --host 0.0.0.0 --port 8000
-```
-
-### 7. Akses Aplikasi
-
-Buka browser dan kunjungi: `http://localhost:8000`
 
 
 ## 🤖 Function Calling
@@ -137,9 +66,6 @@ Bot: [FUNCTION:search_inventory(category=rem)]
      • **Minyak Rem DOT4 500ml** (SKU: BRK-FLUID-DOT4)
        Harga: Rp55,000 | Stok: 30 unit
 ```
-
-## 🔧 Konfigurasi
-
 ### Environment Variables
 
 - `GEMINI_API_KEY`: API key dari Google AI Studio
@@ -161,34 +87,6 @@ Database sudah diisi dengan data contoh:
 - 2 booking servis contoh
 - Kategori: oli, rem, pengapian, filter, aki, ban
 
-## 🚨 Troubleshooting
-
-### Error: "API key not found"
-
-- Pastikan file `.env` sudah dibuat dan berisi `GEMINI_API_KEY`
-- Restart aplikasi setelah mengubah `.env`
-
-### Error: "Database not found"
-
-- Jalankan `python seed_db.py` untuk membuat database
-- Pastikan file `schema.sql` ada di direktori root
-
-### Error: "Module not found"
-
-- Pastikan virtual environment aktif
-- Jalankan `pip install -r requirements.txt`
-
-### Bot tidak merespons dengan benar
-
-- Cek format function call di `SYSTEM_PROMPT`
-- Pastikan Gemini API key valid dan memiliki quota
-
-## 🔒 Keamanan
-
-- API key disimpan di file `.env` (jangan commit ke git)
-- Input validation untuk booking servis
-- SQL injection protection dengan parameterized queries
-- Rate limiting bisa ditambahkan untuk production
 
 ## 📈 Pengembangan Lanjutan
 
@@ -200,22 +98,7 @@ Database sudah diisi dengan data contoh:
 - [ ] Voice input/output
 - [ ] Integration dengan sistem POS
 
-## 📝 License
 
-MIT License - bebas digunakan untuk keperluan komersial dan non-komersial.
+-monk
 
-## 🤝 Kontribusi
-
-Pull requests dan issues sangat diterima! Untuk perubahan besar, silakan buka issue terlebih dahulu.
-
-## 📞 Support
-
-Jika mengalami masalah atau butuh bantuan:
-
-1. Cek bagian Troubleshooting
-2. Buat issue di repository
-3. Hubungi developer
-
----
-
-**Happy Coding! 🚀**
+**KEBUT SEMALAM**
